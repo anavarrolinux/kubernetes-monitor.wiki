@@ -1,0 +1,26 @@
+Install Tigera Operator
+
+<pre><code>kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.30.0/manifests/tigera-operator.yaml</code></pre>
+
+Download Custom Resources
+<pre><code>curl -LO https://raw.githubusercontent.com/projectcalico/calico/v3.30.0/manifests/custom-resources.yaml</code></pre>
+
+Modify it
+<pre><code>vi custom-resources.yaml</code></pre>
+
+Add your Pod-Network-CIDR
+<pre><code>ipPools:
+- blockSize: 26
+  cidr: <pod-network-cidr/range>
+  encapsulation: VXLANCrossSubnet
+  natOutgoing: Enabled
+  nodeSelector: all()</code></pre>
+
+Download Binary
+<pre><code>curl -L https://github.com/projectcalico/calico/releases/download/v3.30.0/calicoctl-linux-amd64 -o calicoctl</code></pre>
+
+Make it Executable
+<pre><code>chmod +x ./calicoctl</code></pre>
+
+Place it in User Local Binarys
+<pre><code>sudo mv calicoctl /usr/bin</code></pre>
