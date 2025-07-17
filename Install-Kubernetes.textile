@@ -1,0 +1,16 @@
+Install Repo Access for Kubernetes Binaries
+<pre><code>cat > /etc/yum.repos.d/k8s.repo << EOF
+[kubernetes]
+name=Kubernetes
+baseurl=https://pkgs.k8s.io/core:/stable:/v1.33.3/rpm/
+enabled=1
+gpgcheck=1
+gpgkey=https://pkgs.k8s.io/core:/stable:/v1.33.3/rpm/repodata/repomd.xml.key
+exclude=kubelet kubeadm kubectl cri-tools kubernetes-cni
+EOF</code></pre>
+
+Install Kubernetes
+<pre><code>dnf makecache; dnf install -y {kubelet,kubeadm,kubectl} --disableexcludes=kubernetes</code></pre>
+
+Enable Kubelet Agent upon Reboot with Systemd
+<pre><code>systemctl enable --now kubelet.service</code></pre>
