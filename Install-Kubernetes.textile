@@ -14,3 +14,10 @@ Install Kubernetes
 
 Enable Kubelet Agent upon Reboot with Systemd
 <pre><code>systemctl enable --now kubelet.service</code></pre>
+
+Once Installed on all Nodes, Select a Controlplane Node and Initalize Cluster
+<pre><code>kubeadm init --pod-network-cidr <pod-network-cidr/range> --service-cidr <service-network-cidr/range> --control-plane-endpoint <controlplane>:6443 --cri-socket unix:///run/containerd/containerd.sock</code></pre>
+
+For Labelling Nodes
+<pre><code>kubectl label node <Hostname> node-role.kubernetes.io/master=master</code></pre>
+<pre><code>kubectl label node node <Hostname> node-role.kubernetes.io/worker=worker</code></pre>
