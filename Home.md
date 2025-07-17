@@ -1,1 +1,2 @@
-Welcome to the kubernetes wiki!
+Welcome to my Kubernetes wiki!
+Where I share my step by step configurations
