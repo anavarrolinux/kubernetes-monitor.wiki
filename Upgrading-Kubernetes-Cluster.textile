@@ -1,0 +1,31 @@
+Master Nodes (In my Case, Test Cluster only has One Master)
+<pre><code>dnf list --showduplicates kubeadm --disableexcludes=kubernetes</code></pre>
+<pre><code>dnf install -y kubeadm.x86_64 --disableexcludes=kubernetes</code></pre>
+<pre><code>kubeadm version</code></pre>
+<pre><code>sudo kubeadm upgrade plan</code></pre>
+<pre><code>kubeadm upgrade apply v1.33.3</code></pre>
+<pre><code>kubectl drain <node-to-drain> --ignore-daemonsets --delete-emptydir-data --force</code></pre>
+<pre><code>install -y kubelet.x86_64 kubectl.x86_64 --disableexcludes=kubernetes</code></pre>
+
+
+For Clusters who have HA/Multi-Master
+(Run these on the Other Master Nodes after Upgrading the first Master)
+<pre><code>dnf list --showduplicates kubeadm --disableexcludes=kubernetes</code></pre>
+<pre><code>dnf install -y kubeadm.x86_64 --disableexcludes=kubernetes</code></pre>
+<pre><code>kubeadm version</code></pre>
+<pre><code>sudo kubeadm upgrade plan</code></pre>
+<pre><code>sudo kubeadm upgrade node</code></pre>
+<pre><code>kubectl drain <node-to-drain> --ignore-daemonsets --delete-emptydir-data</code></pre>
+<pre><code>install -y kubelet.x86_64 kubectl.x86_64 --disableexcludes=kubernetes</code></pre>
+
+Worker Nodes
+<pre><code>kubectl drain <node-to-drain> --ignore-daemonsets --delete-emptydir-data</code></pre>
+<pre><code>install -y kubelet.x86_64 kubectl.x86_64 --disableexcludes=kubernetes</code></pre>
+<pre><code></code></pre>
+<pre><code></code></pre>
+<pre><code></code></pre>
+<pre><code></code></pre>
+<pre><code></code></pre>
+<pre><code></code></pre>
+<pre><code></code></pre>
+<pre><code></code></pre>
