@@ -5,3 +5,4 @@ CNI: Calico
 Ingress: Istio 
 VM: KubeVirt 
 Security: Wireguard, Firewalld, Selinux & ETCD Encryption-at-Rest for Secrets.
+On Prem: 1x Master Node + 2x Worker Nodes: 64 GB RAM, 128 GB SSD
