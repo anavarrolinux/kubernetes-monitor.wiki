@@ -1,0 +1,40 @@
+Apply Repo
+<pre><code>dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo</code></pre>
+
+Install Containerd
+<pre><code>dnf makecache
+dnf install -y containerd.io</code></pre>
+
+Backup PreInstalled Config
+<pre><code>mv /etc/containerd/config.toml /etc/containerd/config.toml.orig</code></pre>
+
+Ask Containerd for a Template
+<pre><code>containerd config default > /etc/containerd/config.toml</code></pre>
+
+Modify Config and Set SystemdCgroup = true
+<pre><code>vim /etc/containerd/config.toml</code></pre>
+
+
+Set Version variable for crictl
+<pre><code>VERSION="v1.32.0" </code></pre>
+
+Download Crictl Binary Tarball
+<pre><code>wget https://github.com/kubernetes-sigs/cri-tools/releases/download/$VERSION/crictl-$VERSION-linux-amd64.tar.gz</code></pre>
+
+Extract Binary for Local User Execution
+<pre><code>sudo tar zxvf crictl-$VERSION-linux-amd64.tar.gz -C /usr/local/bin</code></pre>
+
+Delete Unneeded Tarball
+<pre><code>rm -f crictl-$VERSION-linux-amd64.tar.gz</code></pre>
+
+Config crictl settings
+<pre><code>sudo vim /etc/crictl.yaml</code></pre>
+
+With the Following
+<pre><code>runtime-endpoint: unix:///run/containerd/containerd.sock
+image-endpoint: unix:///run/containerd/containerd.sock
+timeout: 2
+debug: true</code></pre>
+
+Enable Containerd Service upon Reboot with Systemd
+<pre><code>systemctl enable --now containerd.service</code></pre>
