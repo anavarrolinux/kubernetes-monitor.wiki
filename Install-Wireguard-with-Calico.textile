@@ -1,0 +1,27 @@
+On Each Node, 
+
+Install Required wireguard-tools
+<pre><code>sudo dnf install wireguard-tools</code></pre>
+
+Ensure Wireguard Kernel Module is Active
+<pre><code>modprobe wireguard</code></pre>
+
+Verify:
+<pre><code>lsmod | grep wireguard</code></pre>
+
+Enable WireGuard in the FelixConfiguration
+<pre><code>apiVersion: projectcalico.org/v3
+kind: FelixConfiguration
+metadata:
+  name: default
+spec:
+  wireguardEnabled: true
+</code></pre>
+
+Verify (In my case I saw wireguard.cali)
+<pre><code>ip link show</code></pre>
+
+Confirm if Active
+<pre><code>kubectl logs -n kube-system -l k8s-app=calico-node</code></pre>
+<pre><code>sudo wg show</code></pre>
+
