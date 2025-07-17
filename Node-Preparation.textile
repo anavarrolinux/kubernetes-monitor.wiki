@@ -1,0 +1,24 @@
+Turn Off Swap by Commenting out the Swap Line:
+<pre><code>vim /etc/fstab</code></pre>
+
+Reload Systemd with new fstab:
+<pre><code>systemctl daemon-reload</code></pre>
+
+Turn Off Swap:
+<pre><code>sudo swapoff -a</code></pre>
+
+Reload Filesystem Table
+<pre><code>sudo mount -a</code></pre>
+
+Set SELINUX to Permissive:
+<pre><code>setenforce 0</code></pre>
+
+Place IP Addresses and Hostnames of all Nodes.
+<pre><code>vim /etc/hosts</code></pre>
+
+Set Kernel Modules
+<pre><code>modprobe overlay; modprobe br_netfilter; modprobe nf_nat; modprobe xt_REDIRECT; modprobe xt_owner; modprobe iptable_nat; modprobe iptable_mangle; modprobe iptable_filter</code></pre>
+
+Update and Reboot Nodes:
+<pre><code>dnf update -y; reboot</code></pre>
+
