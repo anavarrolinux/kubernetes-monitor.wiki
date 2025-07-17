@@ -1,31 +1,97 @@
-Master Nodes (In my Case, Test Cluster only has One Master)
+*Master Nodes (In my Case, Test Cluster only has One Master)*
+
+List Available Binaries
 <pre><code>dnf list --showduplicates kubeadm --disableexcludes=kubernetes</code></pre>
+
+Install the one you require (x86_64 for my use case)
 <pre><code>dnf install -y kubeadm.x86_64 --disableexcludes=kubernetes</code></pre>
+
+Confirm kubeadm version
 <pre><code>kubeadm version</code></pre>
+
+Verify Upgrade Path
 <pre><code>sudo kubeadm upgrade plan</code></pre>
+
+Apply Upgrade
 <pre><code>kubeadm upgrade apply v1.33.3</code></pre>
+
+Evict Pods Forcibly (Force not recommanded, however for me I only have one Master and PDBs I can't Delete) 
 <pre><code>kubectl drain <node-to-drain> --ignore-daemonsets --delete-emptydir-data --force</code></pre>
+
+Upgrade Kubelet and Kubectl
 <pre><code>install -y kubelet.x86_64 kubectl.x86_64 --disableexcludes=kubernetes</code></pre>
 
+Reload Systemd Services
+<pre><code>sudo systemctl daemon-reload</code></pre>
 
-For Clusters who have HA/Multi-Master
+Restart Kubelet Service
+<pre><code>sudo systemctl restart kubelet</code></pre>
+
+Uncordon the now upgraded node if no other maintenance is required
+<pre><code>kubectl uncordon <node-to-uncordon></code></pre>
+
+*HA/Multi-Master Clusters*
 (Run these on the Other Master Nodes after Upgrading the first Master)
+List Available Binaries
 <pre><code>dnf list --showduplicates kubeadm --disableexcludes=kubernetes</code></pre>
+
+Install the one you require (x86_64 for my use case)
 <pre><code>dnf install -y kubeadm.x86_64 --disableexcludes=kubernetes</code></pre>
+
+Confirm kubeadm version
 <pre><code>kubeadm version</code></pre>
+
+Verify Upgrade Path
 <pre><code>sudo kubeadm upgrade plan</code></pre>
-<pre><code>sudo kubeadm upgrade node</code></pre>
+
+Apply Upgrade (After First Controlplane)
+<pre><code>kubeadm upgrade node v1.33.3</code></pre>
+
+Evict Pods Forcibly  
 <pre><code>kubectl drain <node-to-drain> --ignore-daemonsets --delete-emptydir-data</code></pre>
+
+Upgrade Kubelet and Kubectl
 <pre><code>install -y kubelet.x86_64 kubectl.x86_64 --disableexcludes=kubernetes</code></pre>
 
-Worker Nodes
+Reload Systemd Services
+<pre><code>sudo systemctl daemon-reload</code></pre>
+
+Restart Kubelet Service
+<pre><code>sudo systemctl restart kubelet</code></pre>
+
+Uncordon the now upgraded node if no other maintenance is required
+<pre><code>kubectl uncordon <node-to-uncordon></code></pre>
+
+*Worker Nodes*
+List Available Binaries
+<pre><code>dnf list --showduplicates kubeadm --disableexcludes=kubernetes</code></pre>
+
+Install the one you require (x86_64 for my use case)
+<pre><code>dnf install -y kubeadm.x86_64 --disableexcludes=kubernetes</code></pre>
+
+Confirm kubeadm version
+<pre><code>kubeadm version</code></pre>
+
+Verify Upgrade Path
+<pre><code>sudo kubeadm upgrade plan</code></pre>
+
+Apply Upgrade to Worker
+<pre><code>kubeadm upgrade node v1.33.3</code></pre>
+
+Evict Pods
 <pre><code>kubectl drain <node-to-drain> --ignore-daemonsets --delete-emptydir-data</code></pre>
+
+Upgrade Kubelet and Kubectl
 <pre><code>install -y kubelet.x86_64 kubectl.x86_64 --disableexcludes=kubernetes</code></pre>
-<pre><code></code></pre>
-<pre><code></code></pre>
-<pre><code></code></pre>
-<pre><code></code></pre>
-<pre><code></code></pre>
-<pre><code></code></pre>
-<pre><code></code></pre>
-<pre><code></code></pre>
+
+Reload Systemd Services
+<pre><code>sudo systemctl daemon-reload</code></pre>
+
+Restart Kubelet Service
+<pre><code>sudo systemctl restart kubelet</code></pre>
+
+Uncordon the now upgraded node if no other maintenance is required
+<pre><code>kubectl uncordon <node-to-uncordon></code></pre>
+
+Additional Reference and Information:
+"https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/":https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/
