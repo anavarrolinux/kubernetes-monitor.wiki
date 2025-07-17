@@ -1,0 +1,42 @@
+Prepare Cluster for MetalLB
+<pre><code>kubectl edit configmap -n kube-system kube-proxy</code></pre>
+
+Configure the following
+<pre><code>apiVersion: kubeproxy.config.k8s.io/v1alpha1
+kind: KubeProxyConfiguration
+mode: "ipvs"
+ipvs:
+  strictARP: true</code></pre>
+
+Install Official MetalLb Configuration to Cluster
+<pre><code>kubectl apply -f https://raw.githubusercontent.com/metallb/metallb/v0.15.2/config/manifests/metallb-native.yaml</code></pre>
+
+Install Additonal Configs in accordance to your needs (For me I have some IPs aside out of DHCP for my Cluster)
+<pre><code>apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: metallb-system
+  name: config
+data:
+  config: |
+    address-pools:
+    - name: address-pool-1
+      protocol: layer2
+      addresses:
+      - <IP-Address>-<IP-Address></code></pre>
+
+
+<pre><code>apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  generation: 1
+  name: ippool
+  namespace: metallb-system
+spec:
+  addresses:
+  - <IP-Address>-<IP-Address>
+  autoAssign: true
+  avoidBuggyIPs: true</code></pre>
+
+For Most Updated Installation
+"https://metallb.io/installation/":https://metallb.io/installation/
