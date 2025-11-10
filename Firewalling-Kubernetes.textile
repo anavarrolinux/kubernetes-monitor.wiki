@@ -1,1 +1,1 @@
-<pre><code></code></pre>
+<pre><code>systemctl enable firewalld</code></pre>
