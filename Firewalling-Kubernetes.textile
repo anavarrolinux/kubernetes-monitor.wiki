@@ -1,1 +1,20 @@
-<pre><code>systemctl enable firewalld</code></pre>
+In this example from my HomeLab Kubeadm Cluster I decided to only wanted to allow SSH to be visble if someone were to run an nmap scan.
+
+<pre><code>nmap <Node> -Pn </code></pre>
+
+Resulting in:
+<pre><code>Note: Host seems down. If it is really up, but blocking our ping probes, try -Pn
+Nmap done: 1 IP address (0 hosts up) scanned in 0.10 seconds</code></pre>
+
+OR
+
+<pre><code>PORT   STATE SERVICE
+22/tcp open  ssh</code></pre>
+
+But Even then you could create a serperate zone for SSH if you wanted to lock it down further.
+
+First let us Identify the the required Ports of Services and Kubernetes:
+
+Kubernetes will need Ports: /tcp
+
+<pre><code>systemctl enable --now firewalld</code></pre>
